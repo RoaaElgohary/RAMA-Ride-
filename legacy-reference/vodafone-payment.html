@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vodafone Cash Payment - RAMA Ride</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+<link rel="stylesheet" href="CSS/style.css">
+<style>.payment-box{max-width:560px;margin:60px auto}.vodafone-logo{width:70px;height:70px;border-radius:20px;background:#e60000;color:#fff;display:grid;place-items:center;font-size:30px;margin:auto}.secure-note{background:#f0faf8;border:1px solid #cceee8;border-radius:16px;padding:14px}</style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg bg-white shadow-sm"><div class="container"><a class="navbar-brand fw-bold" href="index.html" style="color:#149a8a"><i class="bi bi-bus-front"></i> RAMA Ride</a><a href="profile.html" class="nav-link">Profile</a></div></nav>
+<main class="container"><div class="card border-0 shadow payment-box rounded-4 p-4 p-md-5"><div class="vodafone-logo"><i class="bi bi-phone-fill"></i></div><h2 class="text-center fw-bold mt-3">Vodafone Cash Payment</h2><p class="text-center text-muted">Complete the payment for your selected trip.</p>
+<div class="secure-note mb-4"><div class="d-flex justify-content-between"><span class="text-muted">Trip</span><strong id="vodafoneRoute">Selected trip</strong></div><div class="d-flex justify-content-between mt-2"><span class="text-muted">Amount</span><strong id="vodafoneAmount" style="color:#149a8a">0 EGP</strong></div></div>
+<div class="alert alert-light border"><strong>Demo payment:</strong> send the amount using Vodafone Cash, then enter your Vodafone number and the payment reference.</div>
+<form id="vodafonePaymentForm"><label class="form-label fw-semibold">Vodafone number</label><input id="vodafonePhone" class="form-control form-control-lg mb-3" inputmode="numeric" placeholder="01XXXXXXXXX" required><label class="form-label fw-semibold">Payment reference</label><input id="vodafoneReference" class="form-control form-control-lg mb-3" placeholder="Transaction reference" required><button class="btn btn-success w-100 py-3 rounded-pill" type="submit">Confirm Payment</button></form>
+<a href="finally-booking.html" class="btn btn-link w-100 mt-2">Back to confirmation</a></div></main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script><script src="JS/app.js"></script>
+</body></html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile - RAMA Ride</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html" style="color:#149a8a"><i class="fa-solid fa-bus"></i> RAMA Ride</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-3">
+          <li class="nav-item"><a href="index.html" class="nav-link">Trips</a></li>
+          <li class="nav-item"><a href="my-bookings.html" class="nav-link">My Bookings</a></li>
+          <li class="nav-item"><a href="rating.html" class="nav-link">Ratings</a></li>
+          <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li class="nav-item"><a href="profile.html" class="nav-link">Profile</a></li>
+          <li class="nav-item" data-auth="logged-out"><a href="cheak.html" class="btn button rounded-5 px-3">Sign In</a></li>
+          <li class="nav-item" data-auth="logged-in" style="display:none;">
+            <div class="d-flex align-items-center gap-2">
+              <a href="profile.html" class="d-flex align-items-center gap-2 text-decoration-none">
+                <div class="avatar-placeholder-sm"><i class="bi bi-person-fill"></i></div>
+                <span data-user-name class="fw-medium text-dark">User</span>
+              </a>
+              <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="logout()">Logout</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <div class="container profile-page">
+    <!-- Profile Header -->
+    <div class="profile-header">
+      <div class="profile-header-content">
+        <div class="profile-avatar" id="profileAvatar">U</div>
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          <button class="btn btn-sm btn-outline-success rounded-pill" id="changePhotoBtn"><i class="bi bi-camera me-1"></i>Change Photo</button>
+          <input type="file" id="profilePhotoInput" accept="image/*" hidden>
+          <button class="btn btn-sm btn-outline-secondary rounded-pill" id="editProfileBtn"><i class="bi bi-pencil me-1"></i>Edit Profile</button>
+        </div>
+        <div class="profile-info">
+          <h2 id="profileName">Loading...</h2>
+          <p id="profileEmail">loading@example.com</p>
+          <p id="profileUniversity">University</p>
+          <span class="profile-badge student" id="profileType">Student</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="profile-stats">
+      <div class="profile-stat-card">
+        <div class="stat-icon"><i class="bi bi-calendar-check"></i></div>
+        <div class="stat-value" id="totalBookings">0</div>
+        <div class="stat-label">Total Bookings</div>
+      </div>
+      <div class="profile-stat-card">
+        <div class="stat-icon"><i class="bi bi-clock-history"></i></div>
+        <div class="stat-value" id="upcomingTrips">0</div>
+        <div class="stat-label">Upcoming Trips</div>
+      </div>
+      <div class="profile-stat-card">
+        <div class="stat-icon"><i class="bi bi-star"></i></div>
+        <div class="stat-value" id="rewardPoints">0</div>
+        <div class="stat-label">Reward Points</div>
+      </div>
+      <div class="profile-stat-card">
+        <div class="stat-icon"><i class="bi bi-check-circle"></i></div>
+        <div class="stat-value" id="completedTrips">0</div>
+        <div class="stat-label">Completed</div>
+      </div>
+    </div>
+
+    <div class="profile-section mb-4">
+      <h5><i class="bi bi-shield-lock me-2" style="color:#149a8a"></i>Account Security</h5>
+      <div class="d-flex flex-wrap gap-2 align-items-center justify-content-between">
+        <div><strong>Password & Account</strong><div class="text-muted small">Keep your RAMA Ride account secure.</div></div>
+        <button class="btn btn-outline-success rounded-pill" onclick="changePassword()"><i class="bi bi-key me-1"></i>Change Password</button>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Personal Information -->
+      <div class="col-lg-6">
+        <div class="profile-section">
+          <h5><i class="bi bi-person me-2" style="color:#149a8a"></i>Personal Information</h5>
+          <div class="profile-detail-row">
+            <span class="detail-label">Full Name</span>
+            <span class="detail-value" id="detailName">--</span>
+          </div>
+          <div class="profile-detail-row">
+            <span class="detail-label">Email Address</span>
+            <span class="detail-value" id="detailEmail">--</span>
+          </div>
+          <div class="profile-detail-row">
+            <span class="detail-label">Phone Number</span>
+            <span class="detail-value" id="detailPhone">--</span>
+          </div>
+          <div class="profile-detail-row">
+            <span class="detail-label">University</span>
+            <span class="detail-value" id="detailUniversity">--</span>
+          </div>
+          <div class="profile-detail-row">
+            <span class="detail-label">Account Type</span>
+            <span class="detail-value" id="detailType">--</span>
+          </div>
+          <div class="profile-detail-row">
+            <span class="detail-label">Member Since</span>
+            <span class="detail-value" id="detailMemberSince">--</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Upcoming Trips -->
+      <div class="col-lg-6">
+        <div class="profile-section">
+          <h5><i class="bi bi-calendar-event me-2" style="color:#149a8a"></i>Upcoming Trips</h5>
+          <div id="upcomingTripsList">
+            <p class="text-muted text-center py-4">Loading...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Booking History -->
+      <div class="col-12">
+        <div class="profile-section">
+          <h5><i class="bi bi-clock-history me-2" style="color:#149a8a"></i>Booking History</h5>
+          <div id="bookingHistory">
+            <p class="text-muted text-center py-4">Loading...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logout Button -->
+    <div class="text-center mt-4 mb-5">
+      <button class="btn btn-outline-danger rounded-pill px-5 py-2" onclick="logout()">
+        <i class="bi bi-box-arrow-right me-2"></i>Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="rama-footer-pro">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>RAMA Ride</h5>
+          <p class="text-muted">Safe, affordable transport for students.</p>
+        </div>
+        <div class="col-md-4">
+          <h6>Quick Links</h6>
+          <p class="text-muted mb-1">How it works</p>
+          <p class="text-muted mb-1">Pricing Plans</p>
+        </div>
+        <div class="col-md-4">
+          <h6>Legal</h6>
+          <p class="text-muted mb-1">Privacy Policy</p>
+          <p class="text-muted mb-1">Terms</p>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center text-muted small mb-0">
+        <i class="bi bi-bus-front brand"></i> RAMA Ride &copy; <span id="year"></span>. All rights reserved.
+      </p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="JS/app.js"></script>
+</body>
+</html>

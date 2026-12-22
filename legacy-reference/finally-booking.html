@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final Booking - RAMA Ride</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white">
+    <div class="container">
+      <a class="navbar-brand fw-bold brand" href="index.html"><i class="bi bi-bus-front"></i> RAMA Ride</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto fw-bold align-items-center">
+          <li class="nav-item"><a class="nav-link" href="index.html">Trips</a></li>
+          <li class="nav-item"><a class="nav-link" href="my-bookings.html">Payments</a></li>
+          <li class="nav-item"><a class="nav-link" href="rating.html">Ratings</a></li>
+          <li class="nav-item"><a class="nav-link" href="profile.html">Profile</a></li>
+          <a href="profile.html" class="btn rounded-pill color_card">👤</a>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container my-5 d-flex justify-content-center py-5">
+    <div class="main-wrapper">
+      <h2 class="fw-bold">Booking Confirmation</h2>
+      <p class="text-muted">Finalize your ride and secure your seat</p>
+      <div class="map-box mb-4">
+        <iframe src="https://www.google.com/maps?q=Damietta,Egypt&output=embed" width="100%" height="200" style="border:0;" loading="lazy"></iframe>
+        <div class="map-label">
+          <i class="bi bi-geo-alt-fill me-2" style="color:#149a8a"></i>
+          <div><small class="text-muted">DESTINATION</small><br><strong id="finalDestination">Loading...</strong></div>
+        </div>
+      </div>
+      <div class="container mt-4">
+        <h5 class="fw-bold mb-3"><i class="bi bi-cash me-2" style="color:#149a8a"></i>Select Payment Method</h5>
+        <label class="card mb-3 rounded-4 shadow p-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center"><i class="bi bi-cash fs-4 me-3" style="color:#149a8a"></i><div><strong>Cash</strong><p class="text-muted small mb-0">Pay to the driver upon arrival</p></div></div>
+            <input class="form-check-input" type="radio" name="payment" value="cash" checked>
+          </div>
+        </label>
+        <label class="card mb-3 rounded-4 shadow p-3">
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="d-flex align-items-center"><i class="bi bi-phone fs-4 me-3" style="color:#149a8a"></i><div><strong>Vodafone Cash</strong><p class="text-muted small mb-0">Pay via mobile wallet instantly</p></div></div>
+            <input class="form-check-input" type="radio" name="payment" value="vodafone">
+          </div>
+        </label>
+      </div>
+      <div class="container">
+        <div class="trip-summary">
+          <h3>Trip Summary<span class="price" id="finalPrice">EGP 35.00</span></h3>
+          <div class="location" id="finalLocation1"><span class="dot"></span> Loading...</div>
+          <div class="location" id="finalLocation2"><span class="dot"></span> Loading...</div>
+        </div>
+        <button class="confirm-btn" onclick="confirmRide()">Confirm Ride</button>
+        <div class="confirm-card" id="confirmCard">
+          <div class="check-icon text-light">✓</div>
+          <h2 class="fs-3">Booking Confirmed!</h2>
+          <p>Your ride is on the way. Driver will arrive at the pickup point shortly.</p>
+          <div class="actions">
+            <a href="index.html" class="btn_login text-light">View Trip</a>
+            <a href="my-bookings.html" class="contact">My Bookings</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="fw-semibold brand"><i class="bi bi-bus-front"></i> RAMA Ride &copy; <span id="year"></span></span>
+      <div class="d-flex gap-3 small"><a href="#" class="text-muted text-decoration-none">Terms</a><a href="#" class="text-muted text-decoration-none">Privacy</a></div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="JS/app.js"></script>
+  <script>
+    (function() {
+      const bookingId = localStorage.getItem('rama_selected_booking_id');
+      const bookings = JSON.parse(localStorage.getItem('rama_bookings') || '[]');
+      const booking = bookings.find(b => b.id === bookingId);
+
+      if (booking && booking.trip) {
+        const route = booking.trip.route || 'Damietta → Mansoura';
+        const price = booking.trip.price || '35.00 EGP';
+        const parts = route.split('→');
+
+        document.getElementById('finalPrice').textContent = price.replace('EGP', 'EGP ').replace('  ', ' ');
+
+        if (parts.length === 2) {
+          document.getElementById('finalLocation1').innerHTML = '<span class="dot"></span> ' + parts[0].trim();
+          document.getElementById('finalLocation2').innerHTML = '<span class="dot"></span> ' + parts[1].trim();
+          document.getElementById('finalDestination').textContent = parts[1].trim();
+        }
+      } else {
+        document.getElementById('finalPrice').textContent = 'EGP 35.00';
+        document.getElementById('finalLocation1').innerHTML = '<span class="dot"></span> Damietta';
+        document.getElementById('finalLocation2').innerHTML = '<span class="dot"></span> Mansoura';
+        document.getElementById('finalDestination').textContent = 'Mansoura';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>RAMA Ride</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .navbar-brand {
+      color: #149a8a;
+    }
+
+    .rama-hero-pro {
+      padding: 80px 20px;
+      background: linear-gradient(135deg, #eafff7, #f4fffc);
+    }
+
+    /* الكارد */
+    .hero-bus-section {
+      background: #ffffff;
+      border-radius: 25px;
+      padding: 40px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Layout */
+    .hero-bus-content {
+      display: flex;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    /* النص */
+    .hero-bus-text {
+      flex: 1;
+    }
+
+    .hero-bus-text h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .hero-bus-text p {
+      font-size: 1.2rem;
+      color: #555;
+    }
+
+    /* الزر (بنفس اللون الأخضر الأساسي) */
+    .btn-main {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 25px;
+      background: #149a8a;
+      color: white;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-main:hover {
+      background: #107a6e;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(20, 154, 138, 0.25);
+    }
+
+    /* الصورة */
+    .hero-bus-img {
+      flex: 1;
+      text-align: center;
+    }
+
+    .hero-bus-img img {
+      max-width: 75%;
+      border-radius: 20px;
+      transition: 0.4s;
+    }
+
+    .hero-bus-img img:hover {
+      transform: scale(1.05);
+    }
+
+    /* موبايل */
+    @media (max-width: 768px) {
+      .hero-bus-text h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-bus-content {
+        text-align: center;
+      }
+    }
+
+    /* CARDS */
+    .card {
+      border: none;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    }
+
+    /* INVESTORS SECTION */
+    .add-box {
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      margin-top: -30px;
+    }
+
+    /* BUTTON */
+    .btn-main {
+      background: #149a8a;
+      color: white;
+    }
+
+    .btn-main:hover {
+      background: #10796d;
+    }
+
+    footer {
+      margin-top: 50px;
+      text-align: center;
+      color: #777;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-light bg-white shadow-sm px-4">
+    <div class="container">
+
+      <!-- LOGO -->
+      <a class="navbar-brand fw-bold" href="index.html">
+        <i class="bi bi-bus-front-fill"></i> RAMA Ride
+      </a>
+
+      <!-- LINKS -->
+      <div class="d-flex align-items-center gap-4">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="investors.html" class="nav-link">Investors</a>
+        <a href="sign-in.html" class="nav-link text-danger">Logout</a>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="container-fluid rama-hero-pro">
+
+    <div class="hero-bus-section">
+
+      <div class="hero-bus-content">
+
+        <!-- Text -->
+        <div class="hero-bus-text">
+          <h1>RAMA Ride Platform</h1>
+
+          <p>Book trips • Add buses • Connect drivers & investors</p>
+
+          <a href="#features" class="btn-main">Get Started</a>
+        </div>
+
+        <!-- Image -->
+        <div class="hero-bus-img">
+          <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=800&h=600&fit=crop&q=80"
+            alt="RAMA Ride Bus">
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+  </div>
+  <!-- 3 MAIN CARDS -->
+<div class="container mt-4" id="features">
+    <div class="row g-4">
+
+
+      <div class="col-md-6">
+        <div class="card p-4 text-center">
+          <h5>👨‍✈️ Drivers</h5>
+          <p>Connect with bus owners and invest in transport.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card p-4 text-center">
+          <h5>💰 Investors</h5>
+          <p>Investors can register and manage their buses.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- INVESTOR SYSTEM -->
+<div class="container mt-5">
+    <div class="add-box">
+      <h5 class="mb-3">Add Bus</h5>
+
+      <div class="row g-2">
+        <div class="col-md-3"><input id="busName" class="form-control" placeholder="Name"></div>
+        <div class="col-md-3"><input id="busPrice" class="form-control" placeholder="Price"></div>
+        <div class="col-md-3"><input id="busPhone" class="form-control" placeholder="Phone"></div>
+        <div class="col-md-3"><input id="busImg" class="form-control" placeholder="Image URL"></div>
+      </div>
+
+      <button class="btn btn-main w-100 mt-3" onclick="addBus()">
+        Add Bus
+      </button>
+    </div>
+  </div>
+
+  <!-- BUSES -->
+  <div class="container mt-5">
+    <h5>Available Buses</h5>
+    <div class="row g-4" id="staticCards"></div>
+
+    <h5 class="mt-4">Your Added Buses</h5>
+    <div class="row g-4" id="carGrid"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    © <span id="year"></span> RAMA Ride
+  </footer>
+
+  <!-- MODAL -->
+  <div class="modal fade" id="busModal">
+    <div class="modal-dialog">
+      <div class="modal-content p-3 text-center">
+
+        <h5 id="modalName"></h5>
+        <p id="modalPrice"></p>
+
+        <p id="modalPhone" style="display:none;font-weight:bold;"></p>
+
+        <button class="btn btn-success" onclick="showPhone()">
+          Show Contact Number
+        </button>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    window.buses = JSON.parse(localStorage.getItem("buses")) || [];
+
+    const staticBuses = [
+      { name: "Toyota Hiace", price: "EGP 8,500", phone: "01012345678", img: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=400" },
+      { name: "Hyundai H1", price: "EGP 7,200", phone: "01098765432", img: "https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?w=400" },
+      { name: "Mercedes Sprinter", price: "EGP 12,000", phone: "01111222333", img: "https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=400" }
+    ];
+
+    /* MODAL */
+    function openModal(phone, name, price) {
+      document.getElementById("modalName").innerText = name;
+      document.getElementById("modalPrice").innerText = price;
+
+      const p = document.getElementById("modalPhone");
+      p.innerText = phone;
+      p.style.display = "none";
+
+      new bootstrap.Modal(document.getElementById("busModal")).show();
+    }
+
+    function showPhone() {
+      document.getElementById("modalPhone").style.display = "block";
+    }
+
+    /* STATIC */
+    function renderStatic() {
+      document.getElementById("staticCards").innerHTML =
+        staticBuses.map(b => `
+      <div class="col-md-4">
+        <div class="card p-3 text-center">
+          <img src="${b.img}" style="height:160px;width:100%;object-fit:cover;border-radius:10px;">
+          <h5>${b.name}</h5>
+          <p class="text-success">${b.price}</p>
+
+          <button class="btn btn-outline-success"
+            onclick="openModal('${b.phone}','${b.name}','${b.price}')">
+            Show Contact
+          </button>
+        </div>
+      </div>
+    `).join("");
+    }
+
+    /* USER */
+    function renderBuses() {
+      document.getElementById("carGrid").innerHTML =
+        buses.map((b, i) => `
+      <div class="col-md-4">
+        <div class="card p-3 text-center">
+
+          <img src="${b.img}" style="height:160px;width:100%;object-fit:cover;border-radius:10px;">
+
+          <h5>${b.name}</h5>
+          <p class="text-success">${b.price}</p>
+
+          <button class="btn btn-outline-success"
+            onclick="openModal('${b.phone}','${b.name}','${b.price}')">
+            Show Contact
+          </button>
+
+          <button class="btn btn-danger btn-sm mt-2"
+            onclick="deleteBus(${i})">
+            Delete
+          </button>
+
+        </div>
+      </div>
+    `).join("");
+    }
+
+    /* ADD */
+    function addBus() {
+      buses.push({
+        name: busName.value,
+        price: busPrice.value,
+        phone: busPhone.value,
+        img: busImg.value
+      });
+
+      localStorage.setItem("buses", JSON.stringify(buses));
+      renderBuses();
+    }
+
+    /* DELETE */
+    function deleteBus(i) {
+      buses.splice(i, 1);
+      localStorage.setItem("buses", JSON.stringify(buses));
+      renderBuses();
+    }
+
+    /* INIT */
+    document.addEventListener("DOMContentLoaded", () => {
+      renderStatic();
+      renderBuses();
+      document.getElementById("year").innerText = new Date().getFullYear();
+    });
+  </script>
+
+</body>
+
+</html>

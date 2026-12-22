@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAMA Ride - Student Transport</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold brand" href="index.html"><i class="fa-solid fa-bus"></i> RAMA Ride</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto align-items-center gap-3">
+          <li class="nav-item"><a href="index.html" class="nav-link">Trips</a></li>
+          <li class="nav-item"><a href="my-bookings.html" class="nav-link">My Bookings</a></li>
+          <li class="nav-item"><a href="rating.html" class="nav-link">Ratings</a></li>
+          <li class="nav-item"><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li class="nav-item"><a href="profile.html" class="nav-link">Profile</a></li>
+          <li class="nav-item" data-auth="logged-out"><a href="cheak.html" class="btn button rounded-5 px-3">Sign In</a></li>
+          <li class="nav-item" data-auth="logged-in" style="display:none;">
+            <div class="d-flex align-items-center gap-2">
+              <a href="profile.html" class="d-flex align-items-center gap-2 text-decoration-none">
+                <div class="avatar-placeholder-sm"><i class="bi bi-person-fill"></i></div>
+                <span data-user-name class="fw-medium text-dark">User</span>
+              </a>
+              <button class="btn btn-sm btn-outline-danger rounded-pill" onclick="logout()">Logout</button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero with Bus Image -->
+  <div class="container rama-hero-pro">
+
+    <!-- Bus Hero Section -->
+    <div class="hero-bus-section">
+      <div class="hero-bus-content">
+        <div class="hero-bus-text">
+          <h1>Your Campus Ride,<br><span style="color:#149a8a;">Simplified.</span></h1>
+          <p>Safe, affordable, and reliable student transportation across Egypt. Book your daily commute in seconds.</p>
+          <a href="#fixedRoutes" class="btn btn-main">Explore Routes</a>
+        </div>
+        <div class="hero-bus-img">
+          <img src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?w=600&h=400&fit=crop&q=80" alt="Modern Student Bus">
+        </div>
+      </div>
+    </div>
+
+    <h2>Good Morning, <span data-user-name>Guest</span> 👋</h2>
+    <p class="text-muted">Ready for your lecture? Book your campus ride today.</p>
+
+    <!-- Search -->
+    <div class="rama-search-pro row align-items-center g-3">
+      <div class="col-md-3">
+        <input class="rama-input-pro" placeholder="Pick up location" id="pickupInput">
+      </div>
+      <div class="col-md-3">
+        <input class="rama-input-pro" placeholder="Destination" id="destInput">
+      </div>
+      <div class="col-md-3">
+        <select class="rama-input-pro" id="timeFilter">
+          <option value="">Any time</option>
+          <option value="morning">Morning</option>
+          <option value="afternoon">Afternoon</option>
+          <option value="evening">Evening</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <select class="rama-input-pro" id="seatFilter">
+          <option value="">Any seats</option>
+          <option value="1">1+ seats</option>
+          <option value="5">5+ seats</option>
+          <option value="10">10+ seats</option>
+        </select>
+      </div>
+      <div class="col-md-3">
+        <button class="rama-btn-pro w-100" id="searchBtn">Search Trips</button>
+      </div>
+    </div>
+
+    <!-- Fixed Routes Section -->
+    <h5 class="mt-5 mb-3" id="fixedRoutes"><i class="fa-solid fa-route text-success me-2" style="color:#149a8a!important"></i>Popular Routes</h5>
+    <div class="row g-4" id="fixedRoutesContainer">
+      <!-- Rendered by JS -->
+    </div>
+
+    <!-- Available Trips -->
+    <h5 class="mt-5 mb-3"><i class="fa-solid fa-calendar-check text-success me-2" style="color:#149a8a!important"></i>Available Trips</h5>
+    <div id="availableTripsContainer">
+      <!-- Rendered by JS with seat availability -->
+    </div>
+
+    <!-- Weekly -->
+    <div class="rama-weekly-pro">
+      <h4>Student Weekly Pass</h4>
+      <p>After completing 10 trips, users will receive a special discount on their next ride as part of our loyalty rewards program.</p>
+      <button class="btn btn-light rounded-pill px-4" onclick="alert('Weekly Pass: Contact us for subscription details')">Get Started</button>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <div class="rama-footer-pro">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4">
+          <h5>RAMA Ride</h5>
+          <p class="text-muted">Safe, affordable transport for students.</p>
+        </div>
+        <div class="col-md-4">
+          <h6>Quick Links</h6>
+          <p class="text-muted mb-1">How it works</p>
+          <p class="text-muted mb-1">Pricing Plans</p>
+        </div>
+        <div class="col-md-4">
+          <h6>Legal</h6>
+          <p class="text-muted mb-1">Privacy Policy</p>
+          <p class="text-muted mb-1">Terms</p>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center text-muted small mb-0">
+        <i class="bi bi-bus-front brand"></i> RAMA Ride &copy; <span id="year"></span>. All rights reserved.
+      </p>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="JS/app.js"></script>
+</body>
+</html>

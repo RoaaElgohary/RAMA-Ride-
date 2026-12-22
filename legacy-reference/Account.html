@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trip Details - RAMA Ride</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-white shadow-sm py-3">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html" style="color:#149a8a"><i class="bi bi-bus-front"></i> RAMA Ride</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto d-flex gap-4 align-items-center">
+          <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+          <li class="nav-item"><a href="my-bookings.html" class="nav-link">My Bookings</a></li>
+          <li class="nav-item"><a href="rating.html" class="nav-link">Ratings</a></li>
+          <li class="nav-item"><a href="profile.html" class="nav-link">Profile</a></li>
+          <li class="nav-item" data-auth="logged-out"><a href="cheak.html" class="btn btn-success rounded-pill px-4" style="background:#149a8a!important;border-color:#149a8a!important">Sign In</a></li>
+          <li class="nav-item" data-auth="logged-in"><button class="btn btn-outline-danger rounded-pill px-4" onclick="logout()">Logout</button></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+  <div class="container my-4 py-5">
+    <p class="text-muted small pt-3"><span style="color:#149a8a">Home / Trips /</span> <span id="detailRouteName">Loading...</span></p>
+    <div class="d-flex justify-content-between align-items-center flex-wrap">
+      <h2 class="fw-bold" id="detailTitle">Loading...</h2>
+      <span class="price-badge" id="detailPrice">--</span>
+    </div>
+    <p class="text-muted">Student Express &bull; Daily Commute</p>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card p-3">
+          <iframe src="https://www.google.com/maps?q=Damietta,Egypt&output=embed" width="100%" height="300" style="border:0; border-radius:15px;" loading="lazy"></iframe>
+          <div class="d-flex justify-content-between mt-3">
+            <div><small class="text-muted">PICK-UP POINT</small><div class="fw-semibold" id="detailPickup">--</div></div>
+            <div><small class="text-muted">DESTINATION</small><div class="fw-semibold" id="detailDestination">--</div></div>
+          </div>
+        </div>
+        <div class="row text-center mt-3 g-3">
+          <div class="col-6 col-md-3"><div class="info-box"><i class="bi bi-clock"></i><p class="text-muted small mb-0">DEPARTURE</p><h6 id="detailTime">07:30 AM</h6></div></div>
+          <div class="col-6 col-md-3"><div class="info-box"><i class="bi bi-hourglass"></i><p class="text-muted small mb-0">DURATION</p><h6 id="detailDuration">55 mins</h6></div></div>
+          <div class="col-6 col-md-3"><div class="info-box"><i class="bi bi-people"></i><p class="text-muted small mb-0">REMAINING</p><h6 id="detailSeats">14 Seats</h6></div></div>
+          <div class="col-6 col-md-3"><div class="info-box"><i class="bi bi-truck"></i><p class="text-muted small mb-0">VEHICLE</p><h6>Toyota Hiace</h6></div></div>
+        </div>
+        <div class="card mt-4 p-3">
+          <h5 class="fw-semibold">Trip Amenities</h5>
+          <div class="d-flex gap-2 flex-wrap mt-2">
+            <span class="badge-custom"><i class="bi bi-snow me-1"></i> Air Conditioned</span>
+            <span class="badge-custom"><i class="bi bi-wifi me-1"></i> Free Wi-Fi</span>
+            <span class="badge-custom"><i class="bi bi-plug me-1"></i> Charging Ports</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card p-3">
+          <h6 class="fw-semibold">Your Driver</h6>
+          <div class="d-flex align-items-center gap-3 mt-2">
+            <div class="avatar-placeholder"><i class="bi bi-person-fill"></i></div>
+            <div><strong>Admin</strong><br>⭐⭐⭐⭐⭐ <small class="text-muted">4.8 &bull; 1.2k rides</small></div>
+          </div>
+          <p class="mt-3 mb-1 text-muted">License Plate <span class="float-end text-black fw-semibold">DAM 4829</span></p>
+          <p class="mb-0 text-muted">Language <span class="float-end text-black fw-semibold">Arabic, English</span></p>
+        </div>
+        <div class="card summary p-3 mt-3">
+          <h6 class="fw-semibold mb-4">Booking Summary</h6>
+          <p class="text-muted">1x Student Seat <span class="float-end text-black" id="detailSeatPrice">35.00 EGP</span></p>
+          <p class="text-muted">Booking Fee <span class="float-end text-black">2.50 EGP</span></p>
+          <hr>
+          <h5 class="fw-bold">Total Price <span class="float-end" style="color:#149a8a" id="detailTotalPrice">37.50 EGP</span></h5>
+          <button class="btn btn-success w-100 mt-3 rounded-pill" style="background:#149a8a!important;border-color:#149a8a!important" onclick="bookFromDetails()">Book Now</button>
+          <p class="text-muted small text-center p-3">Cancel for free up to 2 hours before<br>departure</p>
+        </div>
+      </div>
+    </div>
+    <div class="info-box top-card py-4">
+      <h6 class="fw-bold mb-2">Important Information</h6>
+      <p class="mb-0">Please arrive at the pick-up point at least 10 minutes before departure. Student ID may be required for verification by the driver. This trip is part of the RAMA Student Express network, ensuring safety and punctuality for university commuters.</p>
+    </div>
+  </div>
+  <footer class="footer d-flex justify-content-between align-items-center px-4 py-3 mt-5">
+    <div class="container">
+      <div class="d-flex align-items-center mb-2"><i class="bi bi-bus-front-fill brand"></i><span class="fw-semibold brand">RAMA Ride &copy; <span id="year"></span></span></div>
+      <div class="d-flex gap-4 small"><a href="#" class="text-muted text-decoration-none">Terms of Service</a><a href="#" class="text-muted text-decoration-none">Privacy Policy</a><a href="#" class="text-muted text-decoration-none">Safety Guidelines</a></div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="JS/app.js"></script>
+  <script>
+    (function() {
+      const bookingId = localStorage.getItem('rama_selected_booking_id');
+      const bookings = JSON.parse(localStorage.getItem('rama_bookings') || '[]');
+      const booking = bookings.find(b => b.id === bookingId);
+
+      if (booking && booking.trip) {
+        const route = booking.trip.route || 'Damietta → Mansoura';
+        const price = booking.trip.price || '35 EGP';
+        const parts = route.split('→');
+
+        document.getElementById('detailTitle').textContent = route;
+        document.getElementById('detailRouteName').textContent = route;
+        document.getElementById('detailPrice').textContent = price;
+        document.getElementById('detailSeatPrice').textContent = price;
+
+        if (parts.length === 2) {
+          document.getElementById('detailPickup').textContent = parts[0].trim();
+          document.getElementById('detailDestination').textContent = parts[1].trim();
+        }
+        if (booking.trip.time) {
+          document.getElementById('detailTime').textContent = booking.trip.time;
+        }
+        // Update total price
+        const priceNum = parseFloat(price.replace(/[^0-9.]/g, '')) || 35;
+        document.getElementById('detailTotalPrice').textContent = (priceNum + 2.50).toFixed(2) + ' EGP';
+
+        // Update seat availability
+        if (booking.trip.routeId) {
+          const seats = JSON.parse(localStorage.getItem('rama_seat_availability') || '{}');
+          const remaining = seats[booking.trip.routeId] || 14;
+          document.getElementById('detailSeats').textContent = remaining + ' Seats';
+        }
+      } else {
+        document.getElementById('detailTitle').textContent = 'Damietta → Mansoura';
+        document.getElementById('detailRouteName').textContent = 'Damietta → Mansoura';
+        document.getElementById('detailPrice').textContent = '35 EGP';
+        document.getElementById('detailPickup').textContent = 'Damietta Main Square';
+        document.getElementById('detailDestination').textContent = 'Mansoura University Gate';
+      }
+    })();
+
+    function bookFromDetails() {
+      if (!requireAuth('booking.html')) return;
+      const bookingId = localStorage.getItem('rama_selected_booking_id');
+      const bookings = JSON.parse(localStorage.getItem('rama_bookings') || '[]');
+      const booking = bookings.find(b => b.id === bookingId);
+     
+      // Check seat availability
+      if (tripData.routeId) {
+        const seats = JSON.parse(localStorage.getItem('rama_seat_availability') || '{}');
+        if (seats[tripData.routeId] <= 0) {
+          showToast('This trip is fully booked. No seats available.', 'error');
+          return;
+        }
+      }
+
+      localStorage.setItem('rama_pending_trip', JSON.stringify(tripData));
+      window.location.href = 'booking.html';
+    }
+  </script>
+</body>
+</html>

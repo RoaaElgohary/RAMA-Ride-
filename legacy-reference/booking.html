@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmation - RAMA Ride</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="CSS/style.css">
+</head>
+<body>
+  <nav class="navbar navbar-light bg-white shadow-sm px-4">
+    <div class="container">
+      <a class="navbar-brand fw-bold brand" href="index.html"><i class="bi bi-bus-front"></i> RAMA Ride</a>
+      <div class="d-flex align-items-center gap-4">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="my-bookings.html" class="nav-link">My Rides</a>
+        <a href="rating.html" class="nav-link">Ratings</a>
+        <a href="profile.html" class="nav-link">Profile</a>
+        <a href="Account.html"><div class="avatar-placeholder-sm"><i class="bi bi-person-fill"></i></div></a>
+      </div>
+    </div>
+  </nav>
+  <div class="container my-5">
+    <p class="text-muted small"><span style="color:#149a8a">Home &gt; Booking &gt;</span> Confirmation</p>
+    <h2 class="fw-bold mb-1">Booking Confirmation</h2>
+    <p class="text-muted mb-4">Please review your trip details and select a payment method.</p>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <div class="card custom-card p-3 mb-4">
+          <h5 class="fw-bold mb-3"><i class="bi bi-map me-2" style="color:#149a8a"></i>Trip Summary</h5>
+          <div class="row align-items-center">
+            <div class="col-md-4 mb-3 mb-md-0">
+              <iframe src="https://www.google.com/maps?q=Damietta,Egypt&output=embed" width="100%" height="200" style="border:0; border-radius:12px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+            <div class="col-md-8">
+              <p class="text-muted small mb-1">ROUTE</p>
+              <h5 class="fw-bold" id="bookingRouteName">Student Shuttle</h5>
+              <p class="text-muted" id="bookingRouteDesc">Select your route</p>
+              <div class="row mt-3">
+                <div class="col-6"><p class="text-muted small mb-1">Departure</p><strong>07:30 AM</strong></div>
+                <div class="col-6"><p class="text-muted small mb-1">Date</p><strong id="bookingDate">Monday, Oct 23</strong></div>
+                <div class="col-6 mt-3"><p class="text-muted small mb-1">Seat</p><strong class="text-success" style="color:#149a8a!important">Window (4A)</strong></div>
+                <div class="col-6 mt-3"><p class="text-muted small mb-1">Bus Plate</p><strong>DAM 4829</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="alert alert-light border rounded-4 mt-3"><i class="bi bi-shield-check me-2" style="color:#149a8a"></i>Payment method will be selected on the final confirmation step.</div>
+      </div>
+      <div class="col-lg-4">
+        <div class="card custom-card p-4">
+          <h5 class="fw-bold mb-3">Price Details</h5>
+          <div class="d-flex justify-content-between mb-2"><span class="text-muted">One-way trip</span><span id="bookingBasePrice">35.00 EGP</span></div>
+          <div class="d-flex justify-content-between mb-2"><span class="text-muted">Student Discount</span><span style="color:#149a8a">-5.00 EGP</span></div>
+          <div class="d-flex justify-content-between mb-3"><span class="text-muted">Service Fee</span><span>2.00 EGP</span></div>
+          <hr>
+          <div class="d-flex justify-content-between mb-3"><strong>Total Amount</strong><strong class="fs-5" style="color:#149a8a" id="bookingTotal">32.00 EGP</strong></div>
+          <button class="btn btn-success w-100 py-2 bookBtn" type="button">Continue to Confirmation &rarr;</button>
+          <p class="text-muted small mt-3">By confirming, you agree to our <u>Terms of Service</u> for student transportation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="footer">
+    <div class="container d-flex justify-content-between align-items-center">
+      <span class="fw-semibold brand"><i class="bi bi-bus-front"></i> RAMA Ride &copy; <span id="year"></span></span>
+      <div class="d-flex gap-3 small"><a href="#" class="text-muted text-decoration-none">Terms</a><a href="#" class="text-muted text-decoration-none">Privacy</a></div>
+    </div>
+  </footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="JS/app.js"></script>
+  <script>
+    (function() {
+      const pendingTrip = JSON.parse(localStorage.getItem('rama_pending_trip') || 'null');
+      if (pendingTrip) {
+        const routeName = document.getElementById('bookingRouteName');
+        const routeDesc = document.getElementById('bookingRouteDesc');
+        const basePrice = document.getElementById('bookingBasePrice');
+        const totalPrice = document.getElementById('bookingTotal');
+        if (routeName) routeName.textContent = pendingTrip.route || 'Student Shuttle';
+        if (routeDesc) routeDesc.textContent = pendingTrip.route || 'Select your route';
+        const priceNum = parseFloat(String(pendingTrip.price || '35').replace(/[^0-9.]/g, '')) || 35;
+        if (basePrice) basePrice.textContent = priceNum.toFixed(2) + ' EGP';
+        if (totalPrice) totalPrice.textContent = Math.max(0, priceNum - 5 + 2).toFixed(2) + ' EGP';
+      }
+      const dateEl = document.getElementById('bookingDate');
+      if (dateEl) dateEl.textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+    })();
+  </script>
+</body>
+</html>
